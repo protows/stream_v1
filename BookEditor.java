@@ -27,7 +27,7 @@ public class BookEditor {
 
         bookEditor.setHeaderDecorator(header->header.toUpperCase() + "\n");
         bookEditor.addLineProcessor(line->line.substring(0, 1).toUpperCase() + line.substring(1));
-        bookEditor.addNewLineProcessor(lineProcessor->lineProcessor + "\n");
+        bookEditor.addNewLineProcessor(line->line + "\n");
 
         List<String> content = Arrays.asList(
                 "Приключения Java-программиста",
