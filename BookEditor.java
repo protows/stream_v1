@@ -12,7 +12,7 @@
 //Ваша задача — переписать код с использованием лямбда-функций вместо классов
 //ToUpperCaseHeaderDecorator и CapitalizeFirstLetterProcessor, а также добавить новый обработчик строк, 
 //который будет добавлять в конец каждой строки символ переноса строки \n.
-package stream.v2;
+package stream.v2.stream_v1;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -27,6 +27,7 @@ public class BookEditor {
 
         bookEditor.setHeaderDecorator(header->header.toUpperCase() + "\n");
         bookEditor.addLineProcessor(line->line.substring(0, 1).toUpperCase() + line.substring(1));
+        bookEditor.addNewLineProcessor(lineProcessor->lineProcessor + "\n");
 
         List<String> content = Arrays.asList(
                 "Приключения Java-программиста",
@@ -63,6 +64,10 @@ public class BookEditor {
     }
 
     public void addLineProcessor(ILineProcessor lineProcessor) {
+        this.lineProcessors.add(lineProcessor);
+    }
+    
+    public void addNewLineProcessor(ILineProcessor lineProcessor) {
         this.lineProcessors.add(lineProcessor);
     }
 }
